@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import math
 
 from inetshop.database import get_connection
 from inetshop.repositories import (
@@ -40,9 +41,21 @@ class OrderService:
             raise ValidationError("Укажите способ доставки")
         quantities: dict[int, int] = defaultdict(int)
         for product_id, quantity in items:
-            if int(quantity) <= 0:
-                raise ValidationError("Количество каждого товара должно быть положительным")
-            quantities[int(product_id)] += int(quantity)
+            if (
+                isinstance(product_id, bool)
+                or not isinstance(product_id, int)
+                or product_id <= 0
+            ):
+                raise ValidationError("ID товара должен быть положительным целым числом")
+            if (
+                isinstance(quantity, bool)
+                or not isinstance(quantity, int)
+                or quantity <= 0
+            ):
+                raise ValidationError(
+                    "Количество каждого товара должно быть положительным целым числом"
+                )
+            quantities[product_id] += quantity
 
         with get_connection() as conn:
             customer = self.customers.get_by_id(customer_id, conn)
@@ -58,12 +71,17 @@ class OrderService:
                 product = self.products.get_by_id(product_id, conn)
                 if not product or not product.is_active:
                     raise NotFoundError(f"Товар с ID {product_id} не найден или отключён")
+                if not math.isfinite(float(product.price)) or float(product.price) < 0:
+                    raise ConflictError(f"У товара с ID {product_id} некорректная цена")
                 if product.stock_quantity < quantity:
                     raise ConflictError(
                         f"Недостаточно товара «{product.name}»: на складе {product.stock_quantity}, требуется {quantity}"
                     )
                 selected_products[product_id] = product
                 total += float(product.price) * quantity
+
+            if not math.isfinite(total):
+                raise ValidationError("Итоговая стоимость заказа выходит за допустимые пределы")
 
             order = self.orders.create(
                 customer_id, round(total, 2), payment_method.strip(),

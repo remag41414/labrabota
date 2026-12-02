@@ -24,7 +24,7 @@ def main() -> None:
             repo.create(name, description, price, stock)
     print(f"База данных готова: {db_path}")
     print(f"Товаров в каталоге: {len(repo.get_all(include_inactive=True))}")
-    print("Первого администратора можно создать при запуске run_lab4.py.")
+    print("Первого администратора можно создать при первом запуске приложения: python -m inetshop.")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+import math
+
 from inetshop.repositories import ProductRepository, UserRepository, EmployeeRepository
 from .errors import ValidationError, NotFoundError, PermissionDeniedError
 
@@ -47,9 +49,17 @@ class ProductService:
 
     @staticmethod
     def _validate(name, price, stock_quantity):
-        if not name or not name.strip():
+        if not isinstance(name, str) or not name.strip():
             raise ValidationError("Название товара не может быть пустым")
-        if float(price) < 0:
-            raise ValidationError("Цена не может быть отрицательной")
-        if int(stock_quantity) < 0:
-            raise ValidationError("Остаток не может быть отрицательным")
+        try:
+            numeric_price = float(price)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValidationError("Цена должна быть числом") from exc
+        if not math.isfinite(numeric_price) or numeric_price < 0:
+            raise ValidationError("Цена должна быть конечным неотрицательным числом")
+        if (
+            isinstance(stock_quantity, bool)
+            or not isinstance(stock_quantity, int)
+            or stock_quantity < 0
+        ):
+            raise ValidationError("Остаток должен быть неотрицательным целым числом")

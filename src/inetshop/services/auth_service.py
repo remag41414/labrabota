@@ -103,8 +103,16 @@ class AuthService:
             raise ValidationError("ФИО сотрудника не может быть пустым")
         with get_connection() as conn:
             actor = self.users.get_by_id(actor_user_id, conn)
-            if not actor or actor.role != "admin":
-                raise PermissionDeniedError("Создавать сотрудников может только администратор")
+            employee = self.employees.get_by_user_id(actor_user_id, conn)
+            if (
+                not actor
+                or actor.role != "admin"
+                or not employee
+                or not employee.is_active
+            ):
+                raise PermissionDeniedError(
+                    "Создавать сотрудников может только активный администратор"
+                )
             if self.users.get_by_login(login.strip(), conn):
                 raise ConflictError("Такой логин уже существует")
             user = self.users.create(login.strip(), position, self.hash_password(password), conn)
@@ -115,9 +123,12 @@ class AuthService:
         user = self.users.get_by_login(login.strip()) if login else None
         if not user or not user.password_hash:
             return None
-        employee = self.employees.get_by_user_id(user.user_id) if user.role in {"manager", "admin"} else None
-        if employee and not employee.is_active:
-            return None
+        if user.role in {"manager", "admin"}:
+            employee = self.employees.get_by_user_id(user.user_id)
+            # Учётная запись сотрудника без профиля или с отключённым профилем
+            # не должна получать доступ к меню сотрудника.
+            if not employee or not employee.is_active:
+                return None
         return user if self.verify_password(password, user.password_hash) else None
 
     def get_customer_profile(self, user_id: int) -> Customer:

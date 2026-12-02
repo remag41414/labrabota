@@ -1,68 +1,54 @@
-@startuml login
-' Диаграмма вариантов использования по ролям проекта
-
-title Учёт заказов в интернет-магазине\nДиаграмма вариантов использования
-
+@startuml use_cases
+' Диаграмма отражает только функции, реализованные в текущем консольном приложении.
+title Учёт заказов в интернет-магазине\nВарианты использования
 left to right direction
 skinparam monochrome true
 skinparam shadowing false
 skinparam backgroundColor white
 skinparam actorStyle stickman
-skinparam usecase {
-  BorderColor black
-  BackgroundColor white
-  FontName Arial
-  FontSize 12
-}
-skinparam rectangle {
-  BorderColor black
-  BackgroundColor white
-  FontName Arial
-  FontSize 13
-}
 
 actor "Клиент" as Client
-actor "Менеджер\nпо заказам" as Manager
+actor "Менеджер" as Manager
 actor "Администратор" as Admin
 
-rectangle "Интернет-магазин: система учёта заказов" {
-  usecase "Регистрация и\nуправление профилем" as UC_Profile
-  usecase "Просмотр каталога" as UC_Catalog
-  usecase "Оформление заказа" as UC_Order
-  usecase "Просмотр истории\nи статуса своих заказов" as UC_History
-  usecase "Отмена заказа\nдо передачи в сборку" as UC_Cancel
+rectangle "Система учёта заказов" {
+  usecase "Регистрация клиента" as Register
+  usecase "Вход в систему" as Login
+  usecase "Просмотр каталога" as Catalog
+  usecase "Оформление заказа" as PlaceOrder
+  usecase "Просмотр своих заказов\nи истории статусов" as MyOrders
+  usecase "Отмена заказа" as CancelOrder
 
-  usecase "Просмотр и фильтрация\nвсех заказов" as UC_List
-  usecase "Просмотр деталей заказа" as UC_Details
-  usecase "Подтверждение заказа\nи изменение статуса" as UC_Status
-  usecase "Формирование отчётов\nпо продажам и статусам" as UC_Reports
+  usecase "Просмотр всех заказов" as AllOrders
+  usecase "Изменение статуса заказа" as ChangeStatus
+  usecase "Управление товарами\nи остатками" as Products
+  usecase "Просмотр отчёта\nпо продажам" as Reports
+  usecase "Экспорт заказов\nв CSV и JSON через меню" as ExportMenu
 
-  usecase "Управление товарами\nи складскими остатками" as UC_Stock
-  usecase "Экспорт данных\nв CSV/JSON" as UC_Export
-  usecase "Просмотр журнала\nдействий (аудита)" as UC_Audit
-  usecase "Управление пользователями\nи настройками системы" as UC_Admin
+  usecase "Создание учётных записей\nсотрудников" as CreateStaff
+  usecase "Просмотр пользователей" as Users
 }
 
-Client --> UC_Profile
-Client --> UC_Catalog
-Client --> UC_Order
-Client --> UC_History
-Client --> UC_Cancel
+Client --> Register
+Client --> Login
+Client --> Catalog
+Client --> PlaceOrder
+Client --> MyOrders
+Client --> CancelOrder
 
-Manager --> UC_List
-Manager --> UC_Details
-Manager --> UC_Status
-Manager --> UC_Reports
-Manager --> UC_Stock
-Manager --> UC_Export
-Manager --> UC_Audit
+Manager --> Login
+Manager --> AllOrders
+Manager --> ChangeStatus
+Manager --> Products
+Manager --> Reports
+Manager --> ExportMenu
 
-Admin --> UC_Stock
-Admin --> UC_Export
-Admin --> UC_Audit
-Admin --> UC_Admin
-
-
-note bottom of Admin
-end note
+Admin --> Login
+Admin --> AllOrders
+Admin --> ChangeStatus
+Admin --> Products
+Admin --> Reports
+Admin --> ExportMenu
+Admin --> CreateStaff
+Admin --> Users
 @enduml
