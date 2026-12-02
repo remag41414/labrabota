@@ -1,0 +1,68 @@
+@startuml login
+' Диаграмма вариантов использования по ролям проекта
+
+title Учёт заказов в интернет-магазине\nДиаграмма вариантов использования
+
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam actorStyle stickman
+skinparam usecase {
+  BorderColor black
+  BackgroundColor white
+  FontName Arial
+  FontSize 12
+}
+skinparam rectangle {
+  BorderColor black
+  BackgroundColor white
+  FontName Arial
+  FontSize 13
+}
+
+actor "Клиент" as Client
+actor "Менеджер\nпо заказам" as Manager
+actor "Администратор" as Admin
+
+rectangle "Интернет-магазин: система учёта заказов" {
+  usecase "Регистрация и\nуправление профилем" as UC_Profile
+  usecase "Просмотр каталога" as UC_Catalog
+  usecase "Оформление заказа" as UC_Order
+  usecase "Просмотр истории\nи статуса своих заказов" as UC_History
+  usecase "Отмена заказа\nдо передачи в сборку" as UC_Cancel
+
+  usecase "Просмотр и фильтрация\nвсех заказов" as UC_List
+  usecase "Просмотр деталей заказа" as UC_Details
+  usecase "Подтверждение заказа\nи изменение статуса" as UC_Status
+  usecase "Формирование отчётов\nпо продажам и статусам" as UC_Reports
+
+  usecase "Управление товарами\nи складскими остатками" as UC_Stock
+  usecase "Экспорт данных\nв CSV/JSON" as UC_Export
+  usecase "Просмотр журнала\nдействий (аудита)" as UC_Audit
+  usecase "Управление пользователями\nи настройками системы" as UC_Admin
+}
+
+Client --> UC_Profile
+Client --> UC_Catalog
+Client --> UC_Order
+Client --> UC_History
+Client --> UC_Cancel
+
+Manager --> UC_List
+Manager --> UC_Details
+Manager --> UC_Status
+Manager --> UC_Reports
+Manager --> UC_Stock
+Manager --> UC_Export
+Manager --> UC_Audit
+
+Admin --> UC_Stock
+Admin --> UC_Export
+Admin --> UC_Audit
+Admin --> UC_Admin
+
+
+note bottom of Admin
+end note
+@enduml
