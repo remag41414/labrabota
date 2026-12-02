@@ -1,6 +1,0 @@
-Hello, World!
-<<<<<<< HEAD
-Dobri den'!
-=======
-yo!
->>>>>>> conflict
