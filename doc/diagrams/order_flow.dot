@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.36", fontname="DejaVu Sans", labelloc="t", label="Основной сценарий оформления и обработки заказа", fontsize=19];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#274060", penwidth=1.3, margin="0.18,0.10"];
+  edge [color="#52677F", penwidth=1.2, arrowsize=0.75, fontname="DejaVu Sans", fontsize=9];
+  start [shape=oval, label="Начало", fillcolor="#E8F1FF"];
+  auth [label="Клиент авторизован\nи профиль найден?", shape=diamond, fillcolor="#FFF3DC"];
+  input [label="Выбор товаров, количества,\nспособов оплаты и доставки", fillcolor="#E8F1FF"];
+  valid [label="Проверка данных\nи доступности товара", fillcolor="#E6F5EE"];
+  stock [label="Достаточно остатков?", shape=diamond, fillcolor="#FFF3DC"];
+  error [label="Сообщение об ошибке\n(нет профиля / товара / остатка)", fillcolor="#FCE8E8"];
+  create [label="Создание заказа со статусом\n«Новый»", fillcolor="#E6F5EE"];
+  items [label="Создание позиций заказа\nи фиксация цены товара", fillcolor="#E6F5EE"];
+  stock_update [label="Уменьшение складских\nостатков в транзакции", fillcolor="#E6F5EE"];
+  history [label="Запись начального статуса\nв order_status_history", fillcolor="#F1EAFE"];
+  done [shape=oval, label="Заказ создан", fillcolor="#E8F1FF"];
+  start -> auth;
+  auth -> input [label="Да"];
+  auth -> error [label="Нет"];
+  input -> valid -> stock;
+  stock -> create [label="Да"];
+  stock -> error [label="Нет"];
+  create -> items -> stock_update -> history -> done;
+  error -> done [label="Завершение без создания", style=dashed];
+}

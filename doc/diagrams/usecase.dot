@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.6", fontname="DejaVu Sans", labelloc="t", label="Варианты использования по реализованным функциям", fontsize=19];
+  node [fontname="DejaVu Sans", fontsize=10, color="#274060", penwidth=1.3, style="rounded,filled", margin="0.16,0.10"];
+  edge [color="#52677F", penwidth=1.2, arrowsize=0.7];
+  client [shape=box, label="Клиент", fillcolor="#E8F1FF"];
+  manager [shape=box, label="Менеджер", fillcolor="#E6F5EE"];
+  admin [shape=box, label="Администратор", fillcolor="#FFF3DC"];
+  subgraph cluster_system {
+    label="Система учёта заказов"; color="#91A4BA"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+    c1 [label="Регистрация / вход", fillcolor="#F7FAFF"];
+    c2 [label="Просмотр каталога", fillcolor="#F7FAFF"];
+    c3 [label="Оформление заказа", fillcolor="#F7FAFF"];
+    c4 [label="Просмотр своих заказов\nи истории статусов", fillcolor="#F7FAFF"];
+    c5 [label="Отмена заказа", fillcolor="#F7FAFF"];
+    m1 [label="Просмотр всех заказов", fillcolor="#F5FBF7"];
+    m2 [label="Изменение статуса", fillcolor="#F5FBF7"];
+    m3 [label="Управление товарами\nи остатками", fillcolor="#F5FBF7"];
+    m4 [label="Отчёт по продажам", fillcolor="#F5FBF7"];
+    m5 [label="Экспорт CSV / JSON", fillcolor="#F5FBF7"];
+    a1 [label="Создание сотрудников", fillcolor="#FFFAF0"];
+    a2 [label="Просмотр пользователей", fillcolor="#FFFAF0"];
+  }
+  client -> c1; client -> c2; client -> c3; client -> c4; client -> c5;
+  manager -> m1; manager -> m2; manager -> m3; manager -> m4; manager -> m5;
+  admin -> m1; admin -> m2; admin -> m3; admin -> m4; admin -> m5; admin -> a1; admin -> a2;
+}

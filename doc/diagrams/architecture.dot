@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.55", fontname="DejaVu Sans", labelloc="t", label="Многослойная архитектура приложения", fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#274060", penwidth=1.5, margin="0.20,0.12"];
+  edge [color="#52677F", penwidth=1.4, arrowsize=0.8, fontname="DejaVu Sans", fontsize=9];
+  ui [label="Пользовательский интерфейс\nui/console.py\nКонсольные меню и ввод/вывод", fillcolor="#E8F1FF"];
+  services [label="Слой бизнес-логики\nservices/\nAuthService · OrderService\nProductService · ReportService", fillcolor="#E6F5EE"];
+  repos [label="Слой доступа к данным\nrepositories/\nCRUD и параметризованные SQL-запросы", fillcolor="#FFF3DC"];
+  models [label="Модели данных\nmodels/\n@dataclass · преобразование строк БД", fillcolor="#F1EAFE"];
+  db [label="Хранилище SQLite\ndatabase/schema.sql\n7 таблиц · внешние ключи · индексы · представление · триггер", fillcolor="#FCE8E8"];
+  ui -> services [label="вызов методов сервисов"];
+  services -> repos [label="проверки и бизнес-правила"];
+  repos -> db [label="чтение / запись"];
+  repos -> models [label="маппинг строк в объекты"];
+  services -> models [style=dashed, label="работа с объектами"];
+}
