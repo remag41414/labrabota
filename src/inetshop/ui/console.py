@@ -1,11 +1,19 @@
 from __future__ import annotations
 
-from getpass import getpass
 
 from inetshop.repositories import UserRepository
 from inetshop.services import (
     AuthService, OrderService, ProductService, ReportService, DomainError
 )
+
+
+def _read_password(prompt: str) -> str:
+    """Считывает пароль с видимыми символами для совместимости с IDE-терминалами.
+
+    Важно: введённые символы отображаются в консоли. Не используйте такой
+    режим для ввода паролей на чужих или публичных компьютерах.
+    """
+    return input(f"{prompt} [символы отображаются]: ")
 
 
 class ConsoleApp:
@@ -41,7 +49,7 @@ class ConsoleApp:
         print("\nПервый запуск: необходимо создать учётную запись администратора.")
         while True:
             login = input("Логин администратора: ").strip()
-            password = getpass("Пароль (не менее 8 символов): ")
+            password = _read_password("Пароль (не менее 8 символов): ")
             full_name = input("ФИО администратора: ").strip()
             try:
                 self.auth.bootstrap_admin(login, password, full_name)
@@ -54,7 +62,7 @@ class ConsoleApp:
         print("\n--- Регистрация клиента ---")
         try:
             _, customer = self.auth.register_customer(
-                input("Логин: ").strip(), getpass("Пароль: "),
+                input("Логин: ").strip(), _read_password("Пароль: "),
                 input("ФИО: ").strip(), input("Телефон: ").strip(),
                 input("Email: ").strip(), input("Адрес доставки: ").strip(),
             )
@@ -64,7 +72,10 @@ class ConsoleApp:
 
     def _login(self):
         login = input("Логин: ").strip()
-        password = getpass("Пароль: ")
+        password = _read_password("Пароль: ")
+        if not password:
+            print("Пароль не может быть пустым.")
+            return
         user = self.auth.authenticate(login, password)
         if not user:
             print("Неверный логин/пароль или учётная запись сотрудника отключена.")
@@ -251,7 +262,7 @@ class ConsoleApp:
         position = input("Роль сотрудника (manager/admin): ").strip().lower()
         user = self.auth.create_staff(
             actor_user_id,
-            input("Логин: ").strip(), getpass("Пароль: "),
+            input("Логин: ").strip(), _read_password("Пароль: "),
             input("ФИО: ").strip(), position,
         )
         print(f"Создан сотрудник ID {user.user_id}, роль {user.role}.")
