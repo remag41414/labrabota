@@ -1,4 +1,4 @@
-from inetshop.lr4.models import Order
+from inetshop.models import Order
 from .base import BaseRepository
 
 class OrderRepository(BaseRepository):

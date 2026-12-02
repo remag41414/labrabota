@@ -1,5 +1,5 @@
-from inetshop.lr4.database import initialize_database
-from inetshop.lr4.ui import ConsoleApp
+from inetshop.database import initialize_database
+from inetshop.ui import ConsoleApp
 
 
 def main() -> None:

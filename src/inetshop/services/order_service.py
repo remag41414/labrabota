@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from inetshop.lr4.database import get_connection
-from inetshop.lr4.repositories import (
+from inetshop.database import get_connection
+from inetshop.repositories import (
     CustomerRepository, ProductRepository, OrderRepository, OrderItemRepository,
     OrderStatusHistoryRepository, EmployeeRepository,
 )
@@ -121,7 +121,7 @@ class OrderService:
         return self.history.get_by_order(order_id)
 
     def _require_employee(self, actor_user_id: int, conn=None):
-        from inetshop.lr4.repositories import UserRepository
+        from inetshop.repositories import UserRepository
         user = UserRepository().get_by_id(actor_user_id, conn)
         employee = self.employees.get_by_user_id(actor_user_id, conn)
         if not user or user.role not in {"manager", "admin"} or not employee or not employee.is_active:

@@ -5,8 +5,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from inetshop.lr4.database import initialize_database
-from inetshop.lr4.repositories import ProductRepository
+from inetshop.database import initialize_database
+from inetshop.repositories import ProductRepository
 
 
 def main() -> None:

@@ -1,4 +1,4 @@
-from inetshop.lr4.models import OrderStatusHistory
+from inetshop.models import OrderStatusHistory
 from .base import BaseRepository
 
 class OrderStatusHistoryRepository(BaseRepository):

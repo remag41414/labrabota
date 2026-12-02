@@ -1,4 +1,4 @@
-from inetshop.lr4.models import Product
+from inetshop.models import Product
 from .base import BaseRepository
 
 class ProductRepository(BaseRepository):

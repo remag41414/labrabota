@@ -9,7 +9,7 @@ from typing import Iterator
 
 
 # database/connection.py -> inetshop -> src -> корень репозитория
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "orders.db"
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 

@@ -1,4 +1,4 @@
-from inetshop.lr4.models import User
+from inetshop.models import User
 from .base import BaseRepository
 
 class UserRepository(BaseRepository):

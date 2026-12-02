@@ -10,13 +10,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from inetshop.lr4.database import initialize_database, get_connection
-from inetshop.lr4.models import User, Customer, Employee, Product, Order, OrderItem, OrderStatusHistory
-from inetshop.lr4.repositories import (
+from inetshop.database import initialize_database, get_connection
+from inetshop.models import User, Customer, Employee, Product, Order, OrderItem, OrderStatusHistory
+from inetshop.repositories import (
     UserRepository, CustomerRepository, EmployeeRepository, ProductRepository,
     OrderRepository, OrderItemRepository, OrderStatusHistoryRepository,
 )
-from inetshop.lr4.services import AuthService, OrderService, ProductService, ValidationError, ConflictError
+from inetshop.services import AuthService, OrderService, ProductService, ValidationError, ConflictError
 
 
 class Lab4Tests(unittest.TestCase):

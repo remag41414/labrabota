@@ -6,9 +6,9 @@ import hmac
 import secrets
 import sqlite3
 
-from inetshop.lr4.database import get_connection
-from inetshop.lr4.repositories import UserRepository, CustomerRepository, EmployeeRepository
-from inetshop.lr4.models import User, Customer
+from inetshop.database import get_connection
+from inetshop.repositories import UserRepository, CustomerRepository, EmployeeRepository
+from inetshop.models import User, Customer
 from .errors import ValidationError, ConflictError, NotFoundError, PermissionDeniedError
 
 

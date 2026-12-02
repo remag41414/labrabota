@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from getpass import getpass
 
-from inetshop.lr4.repositories import UserRepository
-from inetshop.lr4.services import (
+from inetshop.repositories import UserRepository
+from inetshop.services import (
     AuthService, OrderService, ProductService, ReportService, DomainError
 )
 

@@ -1,4 +1,4 @@
-from inetshop.lr4.repositories import ProductRepository, UserRepository, EmployeeRepository
+from inetshop.repositories import ProductRepository, UserRepository, EmployeeRepository
 from .errors import ValidationError, NotFoundError, PermissionDeniedError
 
 class ProductService:

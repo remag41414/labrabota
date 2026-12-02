@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Callable, TypeVar
 import sqlite3
 
-from inetshop.lr4.database import get_connection
+from inetshop.database import get_connection
 
 T = TypeVar("T")
 

@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from inetshop.lr4.repositories import OrderRepository, OrderItemRepository, CustomerRepository
+from inetshop.repositories import OrderRepository, OrderItemRepository, CustomerRepository
 
 class ReportService:
     def __init__(self):
